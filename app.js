@@ -11,7 +11,7 @@
   function startEngine() {
     try {
       // Stockfish browser build hosted by jsDelivr; internet required.
-      worker = new Worker('./engine/stockfish-19-lite-single.js');
+      worker = new Worker('./stockfish-19-lite-single.js');
       worker.onmessage = e => {
         const line = String(e.data || '');
         if (line === 'uciok') { worker.postMessage('isready'); }
