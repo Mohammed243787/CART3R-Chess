@@ -25,8 +25,10 @@
             game.move(move); render();
           }
         }
-      };
-      worker.onerror = () => { engineStatus.textContent = 'تعذر تحميل المحرك؛ تحقق من الإنترنت أو استضافة ملفات Stockfish محلياً.'; };
+      };worker.onerror = (e) => {
+  engineStatus.textContent = 'خطأ المحرك: ' + (e.message || 'خطأ غير معروف') + ' | السطر: ' + (e.lineno || '?');
+};
+    
       worker.postMessage('uci');
     } catch (err) { engineStatus.textContent = 'المحرك غير متاح في هذا المتصفح.'; }
   }
