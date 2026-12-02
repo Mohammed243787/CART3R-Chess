@@ -1,12 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CART3R Chess</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CART3R Chess Online</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>♟ CART3R Chess</h1>
-<p>تطبيق الشطرنج الخاص بي</p>
-</body>
-</html>
+  <main class="app">
+    <header><div><div class="eyebrow">CART3R.JAILBREAK</div><h1>♟ CART3R CHESS ONLINE</h1><p>العب ضد محرك الشطرنج مباشرة من المتصفح</p></div><span class="online">● جاهز</span></header>
+    <section class="layout">
+      <div class="board-wrap"><div id="board" class="board" aria-label="لوحة الشطرنج"></div></div>
+      <aside>
+        <div class="panel"><div class="label">حالة المباراة</div><h2 id="status">الأبيض يبدأ اللعب</h2><div class="sub" id="engineStatus">المحرك: جارٍ التحميل...</div></div>
+        <div class="panel">
+          <div class="label">إعدادات المحرك</div>
+          <label>قوة المحرك<select id="level"><option value="1">مبتدئ</option><option value="5" selected>متوسط</option><option value="10">متقدم</option><option value="15">خبير</option><option value="20">أقصى قوة</option></select></label>
+          <label>لونك<select id="color"><option value="white">الأبيض</option><option value="black">الأسود</option></select></label>
+          <button id="newGame">لعبة جديدة</button><button class="secondary" id="undo">تراجع</button>
+        </div>
+        <div class="panel"><div class="label">النقلات</div><ol id="moves"></ol></div>
+        <div class="note">يتطلب اتصال إنترنت لتحميل مكتبة قواعد الشطرنج وملف Stockfish من مصادرها العامة. لا توجد حسابات أو لعب متعدد اللاعبين في هذه النسخة.</div>
+      </aside>
+    </section>
+    <footer>نسخة ويب تجريبية • Stockfish يعمل داخل المتصفح عبر Web Worker</footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="app.js"></script>
+</body></html>
